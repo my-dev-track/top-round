@@ -1,7 +1,7 @@
 @font-face{font-family:"Russo One";src:url(russo-one.ttf) format("truetype");font-display:swap}
-:root{--bg:#01070b;--cyan:#0ff;--teal:#04222b;--soft:#b4d3da;--line:#0ff9;--glow:0 0 6px #0ff8,0 0 26px #00d5ff59;--pad:clamp(20px,5vw,72px)}
+:root{--bg:#01070b;--cyan:#0ff;--teal:#04222b;--soft:#b4d3da;--line:#0ff9;--glow:0 0 6px #0ff8,0 0 26px #00d5ff59;--top:env(safe-area-inset-top,0px);--side:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--pad:max(clamp(20px,5vw,72px),var(--side))}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:calc(80px + var(--top))}
 body{margin:0;background:repeating-linear-gradient(90deg,transparent 0,#0096af3d 25vw,transparent 50vw) var(--bg);color:#fff;font:1.0625rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
 h1,h2,h3,.brand,.get,.store,.call,.combos button,.levels td,.timer,figcaption{font-family:"Russo One",system-ui,sans-serif;font-weight:400}
 h1,h2,h3,p,figure,ul{margin:0;padding:0}
@@ -14,8 +14,9 @@ a{color:var(--cyan)}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 .sub{margin-top:20px;max-width:34em;color:var(--soft);font-size:1.12rem}
 
-header{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;gap:20px;padding:12px var(--pad);background:linear-gradient(#01070bf2,#01070bb3);backdrop-filter:blur(14px);box-shadow:0 1px 0 #0ff5,0 4px 22px #00d5ff2e}
-.brand{display:flex;align-items:center;gap:12px;margin-right:auto;color:#fff;text-decoration:none;font-size:1.2rem}
+header{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;gap:20px;padding:calc(12px + var(--top)) var(--pad) 12px;background-color:var(--bg);box-shadow:0 1px 0 #0ff5,0 4px 22px #00d5ff2e}
+/* --top: на iPhone страница видна и под строкой статуса, поэтому шапка начинается от самого верха экрана. */
+.brand{white-space:nowrap;display:flex;align-items:center;gap:12px;margin-right:auto;color:#fff;text-decoration:none;font-size:1.2rem}
 .brand img{border-radius:9px}
 nav{display:flex}
 nav a{padding:10px;color:var(--soft);text-decoration:none;font-size:.95rem}
@@ -27,7 +28,7 @@ nav a[aria-current]{color:var(--cyan)}
 .arena{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
 .ropes{position:absolute;left:0;bottom:14%;width:100%;height:34%;overflow:visible}
 .ropes path{fill:none;stroke:var(--cyan);stroke-width:3;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 7px #0ff);opacity:.6}
-.hero{position:relative;overflow:hidden;min-height:min(100svh,900px);display:flex;align-items:center;padding:96px var(--pad) 56px}
+.hero{position:relative;overflow:hidden;min-height:min(100svh,900px);display:flex;align-items:center;padding:calc(96px + var(--top)) var(--pad) 56px}
 .hero .arena{opacity:.75}
 .hero{background:var(--bg)}
 .hero:after{content:"";position:absolute;inset:auto 0 0;height:32%;background:linear-gradient(transparent,var(--bg))}
@@ -117,9 +118,9 @@ footer p{max-width:44em}
 
 @media(max-width:900px){
  .hero{display:block;min-height:0;padding:0 var(--pad) 40px}
- .hero .arena{height:640px}
- .hero .ropes{top:330px;bottom:auto;height:190px}
- .coach{position:relative;left:auto;bottom:auto;height:auto;width:min(128%,560px);margin:76px 0 max(-62%,-265px) 50%;transform:translateX(-54%);-webkit-mask-image:linear-gradient(#000 42%,transparent 66%);mask-image:linear-gradient(#000 42%,transparent 66%)}
+ .hero .arena{height:calc(640px + var(--top))}
+ .hero .ropes{top:calc(330px + var(--top));bottom:auto;height:190px}
+ .coach{position:relative;left:auto;bottom:auto;height:auto;width:min(128%,560px);margin:calc(76px + var(--top)) 0 max(-62%,-265px) 50%;transform:translateX(-54%);-webkit-mask-image:linear-gradient(#000 42%,transparent 66%);mask-image:linear-gradient(#000 42%,transparent 66%)}
  .hero:after{display:none}
  .intro{max-width:none}
  h1{font-size:clamp(2rem,9.4vw,4rem)}
@@ -139,7 +140,7 @@ footer p{max-width:44em}
 }
 @media(max-width:620px){
  .clips{grid-template-columns:minmax(0,1fr)}
- header{gap:8px;padding:10px 16px}
+ header{gap:8px;padding:calc(10px + var(--top)) 16px 10px}
  nav a{padding:10px 6px;font-size:.9rem}
  .get{padding:10px 12px;font-size:.84rem}
  .stores{gap:10px}
@@ -148,4 +149,5 @@ footer p{max-width:44em}
  th,td{padding:15px 4px 15px 12px}
 }
 @media(max-width:400px){.brand{font-size:0;gap:0}}
+@media(max-width:450px){html[lang=uk] .brand{font-size:0;gap:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.puncher img,.call.hit,.now.hit{animation:none}}

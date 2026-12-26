@@ -124,6 +124,12 @@ def two(pair, tag="h2"):
     """Заголовок в две строки: белая и неоновая, как на скриншотах."""
     return f"<{tag}>{e(pair[0])} <b>{e(pair[1])}</b></{tag}>"
 
+# Только на главной: язык телефона, если человек не выбрал язык сам. Прямые ссылки на /ru/ и /uk/ не трогаем.
+AUTO_LANG = """<script>(function(){var s;try{s=localStorage.getItem("lang")}catch(e){}
+var l=s||(navigator.languages||[navigator.language]).map(function(x){return x.slice(0,2).toLowerCase()}).find(function(x){return/^(en|ru|uk)$/.test(x)});
+if(l==="ru"||l==="uk")location.replace(l+"/"+location.search+location.hash)})()</script>
+"""
+
 def page(l):
     t, up = T[l], "../" if PATHS[l] else ""
     a, url, lp = up + "assets/", SITE + PATHS[l], PATHS[l]
@@ -145,8 +151,8 @@ def page(l):
 <html lang="{l}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(t["title"])}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+{"" if PATHS[l] else AUTO_LANG}<title>{e(t["title"])}</title>
 <meta name="description" content="{e(t["desc"])}">
 <link rel="canonical" href="{url}">
 {alts}

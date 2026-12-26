@@ -39,3 +39,8 @@ if (!calm) {
     if (left % 4 === 0) pop(now, names[++n % names.length]);
   }, 1000);
 }
+
+// Выбранный вручную язык запоминаем, чтобы главная не переключала его обратно.
+document.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => {
+  try { localStorage.setItem('lang', a.lang); } catch (e) {}
+}));
