@@ -42,9 +42,7 @@ T = {
   faq=("Questions", "before the bell"), qa=[
    ("Can I train at home without a heavy bag?", "Yes. Shadow boxing, defense, footwork and Tabata need no bag. Heavy bag rounds are there for when you have one."),
    ("Is it suitable for beginners?", "Yes. The beginner level uses single punches, two-minute rounds and a minute of rest. You can change the level at any time."),
-   ("Does it work for southpaws?", "Yes. Choose your stance and the combinations and technique videos follow it."),
-   ("Is Top Round free?", "There is a free version. Full access is Top Round PRO: an auto-renewing subscription you can cancel anytime, or a one-time pass."),
-   ("Which languages does the coach speak?", "English, Russian and Ukrainian.")],
+   ("Does it work for southpaws?", "Yes. Choose your stance and the combinations and technique videos follow it.")],
   end=("Your first round", "starts now"), yt="Watch the coach on YouTube",
   privacy="Privacy policy", terms="Terms of use", contact="Contact",
   note="Top Round is a sports app, not a medical one. Talk to a doctor before you start training.", lang="Language"),
@@ -73,9 +71,7 @@ T = {
   faq=("Вопросы", "перед гонгом"), qa=[
    ("Можно тренироваться дома без груши?", "Да. Для боя с тенью, защиты, работы ног и табаты груша не нужна. Раунды на мешке пригодятся, когда он есть."),
    ("Подойдёт ли новичку?", "Да. На начальном уровне удары одиночные, раунды по две минуты и минута отдыха. Уровень можно сменить в любой момент."),
-   ("Подходит ли для левшей?", "Да. Выбери стойку, и комбинации с видео техники подстроятся под неё."),
-   ("Top Round бесплатный?", "Есть бесплатная версия. Полный доступ даёт Top Round PRO: подписка с автопродлением и отменой в любой момент или разовый пропуск."),
-   ("На каких языках говорит тренер?", "На русском, украинском и английском.")],
+   ("Подходит ли для левшей?", "Да. Выбери стойку, и комбинации с видео техники подстроятся под неё.")],
   end=("Твой первый раунд", "начинается сейчас"), yt="Канал тренера на YouTube",
   privacy="Политика конфиденциальности", terms="Условия использования", contact="Связаться",
   note="Top Round - спортивное приложение, а не медицинское. Перед началом тренировок посоветуйтесь с врачом.", lang="Язык"),
@@ -104,9 +100,7 @@ T = {
   faq=("Запитання", "перед гонгом"), qa=[
    ("Чи можна тренуватися вдома без груші?", "Так. Для бою з тінню, захисту, роботи ніг і табати груша не потрібна. Раунди на мішку стануть у пригоді, коли він є."),
    ("Чи підійде початківцю?", "Так. На початковому рівні удари поодинокі, раунди по дві хвилини і хвилина відпочинку. Рівень можна змінити будь-коли."),
-   ("Чи підходить для шульг?", "Так. Обери стійку, і комбінації з відео техніки підлаштуються під неї."),
-   ("Top Round безкоштовний?", "Є безкоштовна версія. Повний доступ дає Top Round PRO: підписка з автопоновленням і скасуванням будь-коли або разовий пропуск."),
-   ("Якими мовами говорить тренер?", "Українською, російською та англійською.")],
+   ("Чи підходить для шульг?", "Так. Обери стійку, і комбінації з відео техніки підлаштуються під неї.")],
   end=("Твій перший раунд", "починається зараз"), yt="Канал тренера на YouTube",
   privacy="Політика конфіденційності", terms="Умови використання", contact="Зв'язатися",
   note="Top Round - спортивний застосунок, а не медичний. Перед початком тренувань порадьтеся з лікарем.", lang="Мова"),
