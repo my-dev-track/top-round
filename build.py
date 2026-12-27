@@ -1,5 +1,5 @@
 """Собирает лендинг Top Round: python3 build.py -> docs/ (её и отдаёт GitHub Pages)."""
-import html, json
+import hashlib, html, json
 from pathlib import Path
 
 # --- Настройки -------------------------------------------------------------
@@ -110,6 +110,11 @@ APPLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d
 GPLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d2ff" d="M3.6 1.9c-.3.3-.4.7-.4 1.2v17.8c0 .5.1.9.4 1.2L13.4 12z"/><path fill="#00f076" d="M16.7 8.7 5.2 2.1c-.6-.4-1.2-.4-1.6-.2L13.4 12z"/><path fill="#ff3a44" d="M3.6 22.1c.4.2 1 .2 1.6-.2l11.5-6.6L13.4 12z"/><path fill="#ffd500" d="m20.6 10.9-3.9-2.2L13.4 12l3.3 3.3 3.9-2.2c1.1-.6 1.1-1.6 0-2.2z"/></svg>'
 ROPES = '<svg class="ropes" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q720 90 1440 30"/><path d="M0 130Q720 190 1440 130"/><path d="M0 230Q720 290 1440 230"/></svg>'
 
+def ver(name):
+    """Версия в адресе файла: после правки браузер не возьмёт старую копию из кэша."""
+    return hashlib.md5((OUT / "assets" / name).read_bytes()).hexdigest()[:8]
+
+
 def stores(t):
     return (f'<div class="stores"><a class="store" href="{APP_STORE}">{APPLE}<span><small>{t["on_a"]}</small>App Store</span></a>'
             f'<a class="store" href="{PLAY}">{GPLAY}<span><small>{t["on_g"]}</small>Google Play</span></a></div>')
@@ -166,11 +171,11 @@ def page(l):
 <link rel="apple-touch-icon" href="{a}icon.png">
 <link rel="preload" href="{a}russo-one.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="{a}coach.webp" as="image">
-<link rel="stylesheet" href="{a}style.css">
+<link rel="stylesheet" href="{a}style.css?v={ver("style.css")}">
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
-<header><a class="brand" href="./"><img src="{a}icon.png" alt="" width="40" height="40">Top Round</a><nav aria-label="{t["lang"]}"><details class="lang"><summary aria-label="{t["lang"]}: {NAMES[l]}">{dict(en="EN", ru="RU", uk="UA")[l]}</summary><div>{langs}</div></details></nav><a class="get" href="#get">{t["get"]}</a></header>
+<header><a class="brand" href="./"><img src="{a}icon.png" alt="" width="40" height="40">Top Round</a><nav aria-label="{t["lang"]}"><button type="button" aria-haspopup="true" aria-expanded="false" aria-label="{t["lang"]}: {NAMES[l]}">{dict(en="EN", ru="RU", uk="UA")[l]}</button><div hidden>{langs}</div></nav><a class="get" href="#get">{t["get"]}</a></header>
 <div class="hero">
 <img class="arena" src="{a}arena.webp" alt="" width="1152" height="768">
 {ROPES}
@@ -192,7 +197,7 @@ def page(l):
 </main>
 <section class="end" id="get"><img class="arena" src="{a}arena.webp" alt="" width="1152" height="768" loading="lazy">{two(t["end"])}{stores(t)}<p><a href="{YOUTUBE}">{t["yt"]}</a></p></section>
 <footer><p>{t["note"]}</p><p class="links"><a href="{LEGAL}privacy/{lp}">{t["privacy"]}</a><a href="{LEGAL}terms/{lp}">{t["terms"]}</a><a href="{CONTACT}">{t["contact"]}</a></p></footer>
-<script src="{a}demo.js" defer></script>
+<script src="{a}demo.js?v={ver("demo.js")}" defer></script>
 </body>
 </html>
 '''

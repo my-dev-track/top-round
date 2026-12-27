@@ -18,13 +18,12 @@ header{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;
 /* --top: на iPhone страница видна и под строкой статуса, поэтому шапка начинается от самого верха экрана. */
 .brand{white-space:nowrap;display:flex;align-items:center;gap:12px;margin-right:auto;color:#fff;text-decoration:none;font-size:1.2rem}
 .brand img{border-radius:9px}
-.lang{position:relative}
-.lang summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;color:#fff;font-size:.95rem;cursor:pointer;list-style:none}
-.lang summary::-webkit-details-marker{display:none}
-.lang summary:after{content:"";width:7px;height:7px;margin-top:-4px;border:solid var(--cyan);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
-.lang[open] summary:after{margin-top:4px;transform:rotate(225deg)}
-.lang div{position:absolute;top:calc(100% + 6px);right:0;min-width:160px;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--bg);box-shadow:0 12px 34px #000c,0 0 20px #00d5ff40}
-nav a{display:block;padding:11px 14px;border-radius:9px;color:var(--soft);text-decoration:none;font-size:1rem}
+nav{position:relative}
+nav button{display:flex;align-items:center;gap:7px;height:40px;padding:0 8px;border:0;background:none;color:var(--soft);font:inherit;font-size:.95rem;cursor:pointer}
+nav button:hover,nav button[aria-expanded=true]{color:#fff}
+nav button:after{content:"";width:6px;height:6px;margin-top:-3px;border:solid;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+nav div{position:absolute;top:calc(100% + 4px);right:0;padding:4px;border:1px solid #1b4f5a;border-radius:10px;background:#04141a;box-shadow:0 10px 28px #000b}
+nav a{display:block;padding:8px 14px;border-radius:7px;color:var(--soft);text-decoration:none;font-size:.95rem;line-height:1.5}
 nav a:hover{background:var(--teal);color:#fff}
 nav a[aria-current]{color:var(--cyan)}
 .get{padding:11px 20px;border-radius:12px;background:var(--cyan);color:#001416;text-decoration:none;box-shadow:0 0 20px #0ff6}
@@ -146,7 +145,7 @@ footer p{max-width:44em}
 @media(max-width:620px){
  .clips{grid-template-columns:minmax(0,1fr)}
  header{gap:8px;padding:calc(10px + var(--top)) 16px 10px}
- .lang summary{padding:0 6px}
+ nav button{padding:0 6px}
  .get{padding:10px 12px;font-size:.84rem}
  .stores{gap:10px}
  .store{min-width:0;flex:1 1 150px;padding:10px;gap:8px;font-size:1rem;justify-content:center;text-align:left}

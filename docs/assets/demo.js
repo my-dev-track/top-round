@@ -45,9 +45,12 @@ document.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () =
   try { localStorage.setItem('lang', a.lang); } catch (e) {}
 }));
 
-// Список языков закрывается по нажатию мимо него и по Esc.
-const menu = document.querySelector('.lang');
-document.addEventListener('click', e => { if (!menu.contains(e.target)) menu.open = false; });
-menu.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && menu.open) { menu.open = false; menu.firstElementChild.focus(); }
+// Меню языков: открывается поверх страницы, закрывается по нажатию мимо и по Esc.
+const langBtn = document.querySelector('nav button');
+const langMenu = langBtn.nextElementSibling;
+const showLangs = on => { langMenu.hidden = !on; langBtn.setAttribute('aria-expanded', on); };
+langBtn.addEventListener('click', () => showLangs(langMenu.hidden));
+document.addEventListener('click', e => { if (!langBtn.parentElement.contains(e.target)) showLangs(false); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !langMenu.hidden) { showLangs(false); langBtn.focus(); }
 });
