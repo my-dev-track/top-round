@@ -18,9 +18,14 @@ header{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;
 /* --top: на iPhone страница видна и под строкой статуса, поэтому шапка начинается от самого верха экрана. */
 .brand{white-space:nowrap;display:flex;align-items:center;gap:12px;margin-right:auto;color:#fff;text-decoration:none;font-size:1.2rem}
 .brand img{border-radius:9px}
-nav{display:flex}
-nav a{padding:10px;color:var(--soft);text-decoration:none;font-size:.95rem}
-nav a:hover{color:#fff}
+.lang{position:relative}
+.lang summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;color:#fff;font-size:.95rem;cursor:pointer;list-style:none}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary:after{content:"";width:7px;height:7px;margin-top:-4px;border:solid var(--cyan);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+.lang[open] summary:after{margin-top:4px;transform:rotate(225deg)}
+.lang div{position:absolute;top:calc(100% + 6px);right:0;min-width:160px;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--bg);box-shadow:0 12px 34px #000c,0 0 20px #00d5ff40}
+nav a{display:block;padding:11px 14px;border-radius:9px;color:var(--soft);text-decoration:none;font-size:1rem}
+nav a:hover{background:var(--teal);color:#fff}
 nav a[aria-current]{color:var(--cyan)}
 .get{padding:11px 20px;border-radius:12px;background:var(--cyan);color:#001416;text-decoration:none;box-shadow:0 0 20px #0ff6}
 .get:hover{background:#fff}
@@ -141,12 +146,13 @@ footer p{max-width:44em}
 @media(max-width:620px){
  .clips{grid-template-columns:minmax(0,1fr)}
  header{gap:8px;padding:calc(10px + var(--top)) 16px 10px}
- nav a{padding:10px 6px;font-size:.9rem}
+ .lang summary{padding:0 6px}
  .get{padding:10px 12px;font-size:.84rem}
  .stores{gap:10px}
  .store{min-width:0;flex:1 1 150px;padding:10px;gap:8px;font-size:1rem;justify-content:center;text-align:left}
  .store svg{width:26px;height:26px}
  th,td{padding:15px 4px 15px 12px}
 }
-@media(max-width:450px){.brand{font-size:.95rem;gap:8px;white-space:normal;width:min-content;line-height:1.05}}
+@media(max-width:450px){.brand{font-size:1.1rem;gap:8px}}
+@media(max-width:350px){.brand{font-size:.95rem;gap:6px}.brand img{width:32px;height:32px}header{gap:4px;padding-inline:12px}.get{padding-inline:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.puncher img,.call.hit,.now.hit{animation:none}}

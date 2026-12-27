@@ -133,7 +133,7 @@ def page(l):
     faq = {"@type": "FAQPage", "inLanguage": l, "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": x}} for q, x in t["qa"]]}
     ld = json.dumps({"@context": "https://schema.org", "@graph": [app, faq]}, ensure_ascii=False).replace("<", "\\u003c")
     alts = "\n".join(f'<link rel="alternate" hreflang="{k}" href="{SITE}{p}">' for k, p in PATHS.items())
-    langs = "".join(f'<a href="{up}{p or ("./" if not up else "")}" hreflang="{k}" lang="{k}" aria-label="{NAMES[k]}"{" aria-current=page" if k == l else ""}>{dict(en="EN", ru="RU", uk="UA")[k]}</a>' for k, p in PATHS.items())
+    langs = "".join(f'<a href="{up}{p or ("./" if not up else "")}" hreflang="{k}" lang="{k}"{" aria-current=page" if k == l else ""}>{NAMES[k]}</a>' for k, p in PATHS.items())
     btns = "".join(f'<li><button type="button" data-k="{k}" aria-pressed="{"true" if k == KEYS[0] else "false"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12-7.5z"/></svg>{e(n)}</button></li>' for k, n in zip(KEYS, t["combos"]))
     clips = "".join(f'<article class="clip"><video class="loop" src="{a}gym-{k}.mp4" poster="{a}gym-{k}.webp" width="1280" height="720" muted loop playsinline preload="none" aria-hidden="true"></video><div><h3>{e(n)}</h3><p>{e(p)}</p></div></article>' for k, n, p in t["groups"])
     extra = "".join(f'<li><img src="{a}neon-{k}.webp" alt="" width="800" height="446" loading="lazy"><h3>{e(n)}</h3></li>' for k, n in t["extra"])
@@ -170,7 +170,7 @@ def page(l):
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
-<header><a class="brand" href="./"><img src="{a}icon.png" alt="" width="40" height="40">Top Round</a><nav aria-label="{t["lang"]}">{langs}</nav><a class="get" href="#get">{t["get"]}</a></header>
+<header><a class="brand" href="./"><img src="{a}icon.png" alt="" width="40" height="40">Top Round</a><nav aria-label="{t["lang"]}"><details class="lang"><summary aria-label="{t["lang"]}: {NAMES[l]}">{dict(en="EN", ru="RU", uk="UA")[l]}</summary><div>{langs}</div></details></nav><a class="get" href="#get">{t["get"]}</a></header>
 <div class="hero">
 <img class="arena" src="{a}arena.webp" alt="" width="1152" height="768">
 {ROPES}
